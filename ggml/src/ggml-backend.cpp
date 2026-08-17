@@ -1831,10 +1831,16 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
         }
 
         // record the event of this copy
-        if (split->n_inputs > 0) {
-            if (sched->events[split_backend_id][sched->cur_copy] != NULL) {
-                ggml_backend_event_record(sched->events[split_backend_id][sched->cur_copy], split_backend);
-            }
+        //
+        // this is not gated on split->n_inputs: a split with no inputs of its own still reads the
+        // graph inputs directly when the backend can compute on the buffer they live in, and on a
+        // single unified memory device that is the whole graph - one split, no inputs, so gating
+        // here would mean no event is ever recorded and nothing could wait for the device to be
+        // done reading before the host overwrites those inputs.
+        //
+        // the events only exist when n_copies > 1, so this costs nothing otherwise.
+        if (sched->events[split_backend_id][sched->cur_copy] != NULL) {
+            ggml_backend_event_record(sched->events[split_backend_id][sched->cur_copy], split_backend);
         }
     }
 
