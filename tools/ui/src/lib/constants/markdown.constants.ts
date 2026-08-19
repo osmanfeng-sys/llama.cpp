@@ -7,7 +7,9 @@ export const MARKDOWN_DATA_ATTRS = {
 	ERROR_BOUND: 'data-error-bound',
 	ERROR_HANDLED: 'data-error-handled',
 	LISTENER_BOUND: 'data-listener-bound',
-	ORIGINAL_SRC: 'data-original-src'
+	ORIGINAL_SRC: 'data-original-src',
+	META_DATA: 'data-meta',
+	FILE_NAME: 'data-filename'
 } as const;
 
 /** Markdown structural markers used by `looksLikeMarkdown`. Inline / line-level. */

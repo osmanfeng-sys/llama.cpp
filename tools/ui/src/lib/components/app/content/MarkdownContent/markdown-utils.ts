@@ -3,7 +3,6 @@
  */
 
 import { MARKDOWN_DATA_ATTRS } from '$lib/constants';
-import type { RootContent as HastRootContent } from 'hast';
 
 /**
  * Generates a unique identifier for a HAST node based on its position.

@@ -259,9 +259,7 @@ export function createSetupCodeBlockActions(
 
 		for (const wrapper of wrappers) {
 			const copyButton = wrapper.querySelector<HTMLButtonElement>(`.${CODE_BLOCK_CLASS.COPY_BTN}`);
-			const previewButton = wrapper.querySelector<HTMLButtonElement>(
-				`.${CODE_BLOCK_CLASS.PREVIEW_BTN}`
-			);
+			const previewButton = wrapper.querySelector<HTMLButtonElement>(`.${CODE_BLOCK_CLASS.PREVIEW_BTN}`);
 
 			if (
 				copyButton &&
